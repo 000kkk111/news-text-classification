@@ -45,9 +45,8 @@ Train.txt
 /Transormer_demo/model/models/
 /Transormer_demo/model/results/
 
-# ===== 含个人信息的报告（姓名/学号等，勿提交）=====
-/Transormer_demo/实验大报告.docx
-/Transormer_demo/report/答辩PPT.pptx
+# ===== 备份文件 =====
+*.bak
 
 # ===== 系统文件 =====
 .DS_Store
