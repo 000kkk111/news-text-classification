@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}文本分类 - 环球新闻{% endblock %}
+
+{% block content %}
+<div class="classify-container">
+    {% if messages %}
+    {% for message in messages %}
+    <div class="messages error">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+    
+    <div class="classify-form">
+        <h2>文本分类</h2>
+        <p>输入新闻文本，系统将自动分类到对应类别</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="text">新闻文本</label>
+                <textarea id="text" name="text" placeholder="请输入新闻文本..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">分类</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

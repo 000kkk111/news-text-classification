@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}环球新闻{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <div class="top-nav">
+        <div class="container">
+            <div class="top-nav-links">
+                <a href="#">基于Transformer的中文新闻文本分类系统</a>
+            </div>
+            <div class="user-links">
+            </div>
+        </div>
+    </div>
+    
+    <!-- 主导航 -->
+    <header>
+        <nav>
+            <a href="/" class="logo">环球新闻</a>
+            <ul class="nav-links">
+                <li><a href="/">首页</a></li>
+                <li><a href="/list/">新闻列表</a></li>
+                <li><a href="/classify/text/">文本分类</a></li>
+                <li><a href="/classify/batch/">批量分类</a></li>
+                 {% if user.is_authenticated %}
+                <li><a href="/admin/">后台管理</a></li>
+                <li><a href="/accounts/logout/">退出</a></li>
+                {% else %}
+                <li><a href="/accounts/login/">登录</a></li>
+                <li><a href="/accounts/register/">注册</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <div class="container">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="messages {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>环球新闻是一个专业的新闻网站，提供最新、最全面的新闻资讯，涵盖国际、国内、财经、科技、体育等多个领域。我们致力于为用户提供及时、准确、客观的新闻报道。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">首页</a></li>
+                        <li><a href="/list/">新闻列表</a></li>
+                        <li><a href="/classify/text/">文本分类</a></li>
+                        <li><a href="/classify/batch/">批量分类</a></li>
+                        <li><a href="/admin/">后台管理</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <p>邮箱：contact@globalnews.com</p>
+                    <p>电话：+86 123 4567 8910</p>
+                    <p>地址：北京市朝阳区新闻大厦</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 环球新闻. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

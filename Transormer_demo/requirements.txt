@@ -1,0 +1,24 @@
+# ===== 深度学习 =====
+torch
+transformers>=4.36
+
+# ===== 数据处理与机器学习 =====
+pandas
+numpy
+scikit-learn
+jieba
+datasets
+
+# ===== 可视化 =====
+matplotlib
+seaborn
+
+# ===== Web 应用 (Django) =====
+django>=4.2
+djangorestframework
+django-simpleui
+
+# ===== 爬虫与报告生成 =====
+requests
+python-docx
+python-pptx

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}批量分类 - 环球新闻{% endblock %}
+
+{% block content %}
+<div class="classify-container">
+    {% if messages %}
+    {% for message in messages %}
+    <div class="messages error">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+    
+    <div class="classify-form">
+        <h2>批量分类</h2>
+        <p>上传 CSV 文件进行批量分类，文件需包含 content 列，每行一条新闻文本</p>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="file">上传CSV文件</label>
+                <input type="file" id="file" name="file" accept=".csv" required>
+            </div>
+            <button type="submit" class="submit-btn">上传分类</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}搜索结果: {{ query }} - 环球新闻{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+    <!-- 搜索结果 -->
+    <div class="news-section">
+        <div class="section-header">
+            <h1 class="section-title">搜索结果: {{ query }}</h1>
+            <div class="section-subtitle">
+                找到 {{ news.paginator.count }} 条相关新闻
+            </div>
+        </div>
+        
+        {% if news %}
+        <div class="news-list">
+            {% for news_item in news %}
+            <div class="news-item">
+                <a href="/detail/{{ news_item.id }}/">
+                    {% if news_item.image_url %}
+                    <img src="{{ news_item.image_url }}" alt="{{ news_item.title }}">
+                    {% else %}
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=news%20list%20placeholder%20professional&image_size=landscape_4_3" alt="新闻图片">
+                    {% endif %}
+                    <div class="news-content">
+                        <h3>{{ news_item.title }}</h3>
+                        <p>{{ news_item.summary|default:news_item.content|truncatechars:180 }}</p>
+                        <div class="news-meta">
+                            <span>{{ news_item.publish_time|default:news_item.created_at }}</span>
+                            {% if news_item.source %}
+                            <span><a href="{{ news_item.source }}" target="_blank" class="source-link">查看原文</a></span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- 分页 -->
+        <div class="pagination">
+            {% if news.has_previous %}
+            <a href="?q={{ query }}&page={{ news.previous_page_number }}">上一页</a>
+            {% else %}
+            <span class="disabled">上一页</span>
+            {% endif %}
+            
+            {% if news.number > 3 %}
+            <a href="?q={{ query }}&page=1">1</a>
+            {% if news.number > 4 %}
+            <span class="ellipsis">...</span>
+            {% endif %}
+            {% endif %}
+            
+            {% for num in news.paginator.page_range %}
+            {% if num >= news.number|add:-2 and num <= news.number|add:2 %}
+            {% if news.number == num %}
+            <span class="current">{{ num }}</span>
+            {% else %}
+            <a href="?q={{ query }}&page={{ num }}">{{ num }}</a>
+            {% endif %}
+            {% endif %}
+            {% endfor %}
+            
+            {% if news.number < news.paginator.num_pages|add:-2 %}
+            {% if news.number < news.paginator.num_pages|add:-3 %}
+            <span class="ellipsis">...</span>
+            {% endif %}
+            <a href="?q={{ query }}&page={{ news.paginator.num_pages }}">{{ news.paginator.num_pages }}</a>
+            {% endif %}
+            
+            {% if news.has_next %}
+            <a href="?q={{ query }}&page={{ news.next_page_number }}">下一页</a>
+            {% else %}
+            <span class="disabled">下一页</span>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="no-data">
+            <h3>未找到相关新闻</h3>
+            <p>请尝试其他关键词</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+        <!-- 分类导航 -->
+        <div class="category-nav">
+            <h3>新闻分类</h3>
+            <div class="category-buttons">
+                <a href="/list/" class="category-btn">全部新闻</a>
+                {% for category in categories %}
+                <a href="/list/{{ category.id }}/" class="category-btn">{{ category.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

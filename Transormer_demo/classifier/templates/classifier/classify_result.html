@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}分类结果 - 环球新闻{% endblock %}
+
+{% block content %}
+<div class="classify-container">
+    <div class="result-container">
+        <h2>分类结果</h2>
+        
+        <div class="result-item">
+            <h3>分类类别</h3>
+            <p>{{ category }}</p>
+        </div>
+        
+        <div class="result-item">
+            <h3>置信度</h3>
+            <p class="confidence">{{ confidence|floatformat:4 }}</p>
+        </div>
+        
+        <div class="result-item">
+            <h3>原始文本</h3>
+            <p>{{ text }}</p>
+        </div>
+        
+        <div class="back-link">
+            <a href="/classify/text/">返回继续分类</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

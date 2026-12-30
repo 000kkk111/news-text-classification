@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}环球新闻 - 首页{% endblock %}
+
+{% block content %}
+<!-- 头条新闻 -->
+<div class="headline-section">
+    <h2>头条新闻</h2>
+    <div class="headline-grid">
+        {% if latest_news and latest_news|length > 0 %}
+        <div class="headline-main">
+            <a href="/detail/{{ latest_news.0.id }}/">
+                {% if latest_news.0.image_url %}
+                <img src="{{ latest_news.0.image_url }}" alt="{{ latest_news.0.title }}">
+                {% endif %}
+                <div class="headline-overlay">
+                    <h3 style="color: aliceblue;">{{ latest_news.0.title }}</h3>
+                    <p style="color: aliceblue;">{{ latest_news.0.summary|default:latest_news.0.content|truncatechars:120 }}</p>
+                    <div class="meta-info">
+                        <span style="color: aliceblue;">{{ latest_news.0.publish_time|default:latest_news.0.created_at }}</span>
+                        {% if latest_news.0.source %}
+                        <a href="{{ latest_news.0.source }}" target="_blank" class="source-link">查看原文</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <div class="headline-sidebar">
+            {% for news in latest_news|slice:':3' %}
+            {% if forloop.counter > 1 %}
+            <div class="headline-item">
+                <a href="/detail/{{ news.id }}/">
+                    {% if news.image_url %}
+                    <img src="{{ news.image_url }}" alt="{{ news.title }}">
+                    {% else %}
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=news%20thumbnail%20placeholder%20professional&image_size=landscape_4_3" alt="新闻图片">
+                    {% endif %}
+                    <div class="headline-item-content">
+                        <h4>{{ news.title }}</h4>
+                        <div class="meta-info">
+                            <span>{{ news.publish_time|default:news.created_at }}</span>
+                            {% if news.source %}
+                            <a href="{{ news.source }}" target="_blank" class="source-link">查看原文</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 最新新闻 -->
+<div class="category-section">
+    <h2>最新新闻</h2>
+    <div class="news-grid">
+        {% for news in latest_news %}
+        <div class="news-card">
+            <a href="/detail/{{ news.id }}/">
+                {% if news.image_url %}
+                <img src="{{ news.image_url }}" alt="{{ news.title }}">
+                {% else %}
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=news%20card%20placeholder%20professional&image_size=landscape_4_3" alt="新闻图片">
+                {% endif %}
+                <div class="news-card-content">
+                    <h3>{{ news.title }}</h3>
+                    <p>{{ news.summary|default:news.content|truncatechars:120 }}</p>
+                    <div class="meta-info">
+                        <span>{{ news.publish_time|default:news.created_at }}</span>
+                        {% if news.source %}
+                        <a href="{{ news.source }}" target="_blank" class="source-link">查看原文</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- 热门新闻 -->
+<div class="popular-section">
+    <h2>热门新闻</h2>
+    <div class="popular-list">
+        {% for news in latest_news|slice:':5' %}
+        <div class="popular-item">
+            <a href="/detail/{{ news.id }}/">
+                {% if news.image_url %}
+                <img src="{{ news.image_url }}" alt="{{ news.title }}">
+                {% else %}
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=popular%20news%20thumbnail%20placeholder&image_size=landscape_4_3" alt="新闻图片">
+                {% endif %}
+                <div class="popular-item-content">
+                    <h4>{{ news.title }}</h4>
+                    <div class="meta-info">
+                        <span>{{ news.publish_time|default:news.created_at }}</span>
+                        {% if news.source %}
+                        <a href="{{ news.source }}" target="_blank" class="source-link">查看原文</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
